@@ -1,0 +1,14 @@
+namespace: roboshop
+project: roboshop
+container:
+  imageURL: rabbitmq
+  imageVersion: "3.13"
+  port: 5672
+service:
+  port: 5672
+  targetPort: 5672
+volumeMounts:
+  path: /var/lib/rabbitmq
+volumeCliam:
+  storageClass: "robo-ebs-data"
+  storage: 1Gi

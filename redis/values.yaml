@@ -1,0 +1,14 @@
+namespace: redis
+project: redis
+container:
+  imageURL: redis
+  imageVersion: "7.4.12"
+  port: 6379
+service:
+  port: 6379
+  targetPort: 6379
+volumeMounts:
+  path: /data
+volumeCliam:
+  storageClass: "robo-ebs-data"
+  storage: 1Gi

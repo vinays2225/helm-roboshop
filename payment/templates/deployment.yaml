@@ -1,0 +1,72 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Chart.Name }}
+  namespace: {{ .Values.namespace }}
+  labels: 
+    project: {{ .Values.project }}
+    component: {{ .Chart.Name }}
+    tire: backend
+spec:
+  replicas: {{ .Values.replicas }}
+  selector:
+    matchLabels:
+      project:  {{ .Values.project }}
+      component: {{ .Chart.Name }}
+      tire: backend
+  template:
+    metadata:
+      labels:
+        project:  {{ .Values.project }}
+        component: {{ .Chart.Name }}
+        tire: backend
+    spec:
+      containers:
+        - name: {{ .Chart.Name }}
+          images: "{{ .Values.containers.imageURL }}:{{ .Values.container.imageVersion }}"
+          ports:  
+            - containerPort: {{ .Values.containers.port}}
+              name: httpPort
+          envFrom:
+            - configMapref:
+                name: {{ .Chart.Name }}
+          # 1. Runs FIRST. Gives slow apps up to 300s (30 * 10s) to boot.
+          # Liveness and readiness probes are paused until this passes once.
+          startupProbe:
+            httpGet:
+              path: /health
+              port: httpPort
+            periodSeconds: 10
+            failureThreshold: 30
+            timeoutSeconds: 2
+
+          # 2. Runs AFTER startupProbe passes. Controls Service traffic.
+          # If this fails 3 times, the Pod is removed from LoadBalancer/Service endpoints.
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: httpPort
+            initialDelaySeconds: 0
+            periodSeconds: 5
+            failureThreshold: 3
+            successThreshold: 1
+            timeoutSeconds: 2
+
+          # 3. Runs AFTER startupProbe passes. Detects deadlocks/crashes.
+          # If this fails 3 times, Kubernetes kills and restarts the container.
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: httpPort
+            initialDelaySeconds: 0
+            periodSeconds: 10
+            failureThreshold: 3
+            successThreshold: 1
+            timeoutSeconds: 2  
+          resources:
+            requests:
+              cpu: "{{ .Values.container.resources.cpu }}"
+              memory: "{{ .Values.container.resources.memory }}"
+            limits:
+              cpu: "{{ .Values.container.limits.cpu }}"
+              memory: "{{ .Values.container.limits.memory }}"       

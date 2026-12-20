@@ -1,0 +1,5 @@
+apiVersion: v2
+name: user
+version: 0.1.0
+description: user to access mongodb, redis  
+appVersion: 1.0.0

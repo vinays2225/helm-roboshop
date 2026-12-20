@@ -1,0 +1,14 @@
+namespace: roboshop
+project: roboshop
+container:
+  imageURL: vnreddy1234/mysql
+  imageVersion: "1.0.0"
+  port: 3306
+service:
+  port: 3306
+  targetPort: 3306
+volumeMounts:
+  path: /var/lib/mysql
+volumeCliam:
+  storageClass: "robo-ebs-data"
+  storage: 1Gi

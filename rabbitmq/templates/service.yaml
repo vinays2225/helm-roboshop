@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Chart.Name }}
+  namepsace: {{ .Values.namespace }}
+  labels:
+    project: roboashop
+    component: {{ .Chart.Name }}
+    tire: db
+spec:
+  selector:
+    project: roboashop
+    component: {{ .Chart.Name }}
+    tire: db  
+  ports:
+    - protocol: TCP
+      port: {{ .Values.service.port }}
+      targetPort: {{ .Values.service.targetPort }}

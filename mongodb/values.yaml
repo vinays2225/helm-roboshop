@@ -1,0 +1,14 @@
+namespace: roboshop
+project: roboshop
+container:
+  imageURL: vnreddy1234/mongodb
+  imageVersion: "1.0.0"
+  port: 27017
+service:
+  port: 27017
+  targetPort: 27017
+volumeMounts:
+  path: /data/db
+volumeCliam:
+  storageClass: "robo-ebs-data"
+  storage: 1Gi
