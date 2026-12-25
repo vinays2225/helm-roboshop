@@ -6,12 +6,12 @@ metadata:
   labels:
     project: {{ .Values.project }}
     component: {{ .Chart.Name }}
-    tire: backend
+    tier: backend
 spec:
   selector:
     project: {{ .Values.project }}
     component: {{ .Chart.Name }}
-    tire: backend  
+    tier: backend  
   ports:
     - protocol: TCP
       port: {{ .Values.service.port }}

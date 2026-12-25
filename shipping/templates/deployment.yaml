@@ -6,20 +6,20 @@ metadata:
   labels: 
     project: {{ .Values.project }}
     component: {{ .Chart.Name }}
-    tire: backend
+    tier: backend
 spec:
   replicas: {{ .Values.replicas }}
   selector:
     matchLabels:
       project:  {{ .Values.project }}
       component: {{ .Chart.Name }}
-      tire: backend
+      tier: backend
   template:
     metadata:
       labels:
         project:  {{ .Values.project }}
         component: {{ .Chart.Name }}
-        tire: backend
+        tier: backend
     spec:
       containers:
         - name: {{ .Chart.Name }}

@@ -6,12 +6,12 @@ metadata:
   labels:
     project: roboashop
     component: {{ .Chart.Name }}
-    tire: db
+    tier: db
 spec:
   selector:
     project: roboashop
     component: {{ .Chart.Name }}
-    tire: db  
+    tier: db  
   ports:
     - protocol: TCP
       port: {{ .Values.service.port }}

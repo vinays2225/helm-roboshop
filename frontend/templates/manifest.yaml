@@ -117,20 +117,20 @@ metadata:
   labels:
     project: {{ .Values.project }}
     component: {{ .Chart.Name }}
-    tire: {{ .Chart.Name }}
+    tier: {{ .Chart.Name }}
 spec:
   replicas: 1
   selector:
     matchLabels:
       project: {{ .Values.project }}
       component: {{ .Chart.Name }}
-      tire: {{ .Chart.Name }} 
+      tier: {{ .Chart.Name }} 
   template:
     metadata:
       labels:
         project: {{ .Values.project }}
         component: {{ .Chart.Name }}
-        tire: {{ .Chart.Name }} 
+        tier: {{ .Chart.Name }} 
     spec:
       containers:
         - name: {{ .Chart.Name }}
@@ -164,7 +164,7 @@ spec:
   selector:
     project: {{ .Values.project }}
     component: {{ .Chart.Name }}
-    tire: {{ .Chart.Name }}
+    tier: {{ .Chart.Name }}
   ports:
     - protocol: TCP
       port: {{ .Values.service.port }}

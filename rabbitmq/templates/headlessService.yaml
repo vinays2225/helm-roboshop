@@ -5,13 +5,13 @@ metadata:
   labels:
     project: {{ .Values.project }}
     component: {{ .Chart.Name }}
-    tire: db
+    tier: db
 spec:
   clusterIP: None
   selector:
     project: {{ .Values.project }}
     component: {{ .Chart.Name }}
-    tire: db
+    tier: db
   ports:
   - port: {{ .Values.service.port }}
     protocol: TCP
