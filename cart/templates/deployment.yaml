@@ -23,9 +23,9 @@ spec:
     spec:
       containers:
         - name: {{ .Chart.Name }}
-          images: "{{ .Values.containerss.imageURL }}:{{ .Values.containers.imageVersion }}"
+          images: "{{ .Values.containers.imageURL }}:{{ .Values.containers.imageVersion }}"
           ports:  
-            - containerPort: {{ .Values.containerss.port}}
+            - containerPort: {{ .Values.containers.port}}
               name: httpPort
           envFrom:
             - configMapref:

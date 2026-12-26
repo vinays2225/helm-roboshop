@@ -134,7 +134,7 @@ spec:
     spec:
       containers:
         - name: {{ .Chart.Name }}
-          image: "{{ .Values.containerss.imageURL }}:{{ .Values.containers.imageVersion }}"
+          image: "{{ .Values.containers.imageURL }}:{{ .Values.containers.imageVersion }}"
           resources:
             requests:
               cpu: "{{ .Values.containers.resources.cpu }}"
@@ -144,7 +144,7 @@ spec:
               memory: "{{ .Values.containers.limits.memory }}"  
           ports:
             - name: http
-              containerPort: {{ .Values.containerss.port}}
+              containerPort: {{ .Values.containers.port}}
           volumeMounts:
             - name: nginx-conf
               mountPath: /etc/nginx/nginx.conf
