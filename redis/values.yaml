@@ -1,5 +1,5 @@
-namespace: redis
-project: redis
+namespace: roboshop
+project: roboshop
 containers:
   imageURL: redis
   imageVersion: "7.4.12"
