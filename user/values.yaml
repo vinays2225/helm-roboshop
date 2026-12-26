@@ -1,7 +1,7 @@
 namespace: roboshop
 project: roboshop
 replicas: 1
-container:
+containers:
   imageURL: vnreddy1234/user
   imageVersion: "1.0.0"
   port: 8080

@@ -23,9 +23,9 @@ spec:
     spec:
       containers:
         - name: {{ .Chart.Name }}
-          images: "{{ .Values.containers.imageURL }}:{{ .Values.container.imageVersion }}"
+          images: "{{ .Values.containerss.imageURL }}:{{ .Values.containers.imageVersion }}"
           ports:  
-            - containerPort: {{ .Values.containers.port}}
+            - containerPort: {{ .Values.containerss.port}}
               name: httpPort
           envFrom:
             - configMapref:
@@ -65,8 +65,8 @@ spec:
             timeoutSeconds: 2  
           resources:
             requests:
-              cpu: "{{ .Values.container.resources.cpu }}"
-              memory: "{{ .Values.container.resources.memory }}"
+              cpu: "{{ .Values.containers.resources.cpu }}"
+              memory: "{{ .Values.containers.resources.memory }}"
             limits:
-              cpu: "{{ .Values.container.limits.cpu }}"
-              memory: "{{ .Values.container.limits.memory }}"       
+              cpu: "{{ .Values.containers.limits.cpu }}"
+              memory: "{{ .Values.containers.limits.memory }}"       

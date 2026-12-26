@@ -134,17 +134,17 @@ spec:
     spec:
       containers:
         - name: {{ .Chart.Name }}
-          image: "{{ .Values.containers.imageURL }}:{{ .Values.container.imageVersion }}"
+          image: "{{ .Values.containerss.imageURL }}:{{ .Values.containers.imageVersion }}"
           resources:
             requests:
-              cpu: "{{ .Values.container.resources.cpu }}"
-              memory: "{{ .Values.container.resources.memory }}"
+              cpu: "{{ .Values.containers.resources.cpu }}"
+              memory: "{{ .Values.containers.resources.memory }}"
             limits:
-              cpu: "{{ .Values.container.limits.cpu }}"
-              memory: "{{ .Values.container.limits.memory }}"  
+              cpu: "{{ .Values.containers.limits.cpu }}"
+              memory: "{{ .Values.containers.limits.memory }}"  
           ports:
             - name: http
-              containerPort: {{ .Values.containers.port}}
+              containerPort: {{ .Values.containerss.port}}
           volumeMounts:
             - name: nginx-conf
               mountPath: /etc/nginx/nginx.conf
