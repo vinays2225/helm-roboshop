@@ -137,8 +137,8 @@ spec:
           image: "{{ .Values.containers.imageURL }}:{{ .Values.containers.imageVersion }}"
           resources:
             requests:
-              cpu: "{{ .Values.containers.resources.cpu }}"
-              memory: "{{ .Values.containers.resources.memory }}"
+              cpu: "{{ .Values.containers.requests.cpu }}"
+              memory: "{{ .Values.containers.requests.memory }}"
             limits:
               cpu: "{{ .Values.containers.limits.cpu }}"
               memory: "{{ .Values.containers.limits.memory }}"  
