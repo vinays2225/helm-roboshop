@@ -26,7 +26,7 @@ spec:
           image: "{{ .Values.containers.imageURL }}:{{ .Values.containers.imageVersion }}"
           ports:  
             - containerPort: {{ .Values.containers.port}}
-              name: httpPort
+              name: http-port
           envFrom:
             - configMapRef:
                 name: {{ .Chart.Name }}
@@ -35,7 +35,7 @@ spec:
           startupProbe:
             httpGet:
               path: /health
-              port: httpPort
+              port: http-port
             periodSeconds: 10
             failureThreshold: 30
             timeoutSeconds: 2
@@ -45,7 +45,7 @@ spec:
           readinessProbe:
             httpGet:
               path: /health
-              port: httpPort
+              port: http-port
             initialDelaySeconds: 0
             periodSeconds: 5
             failureThreshold: 3
@@ -57,7 +57,7 @@ spec:
           livenessProbe:
             httpGet:
               path: /health
-              port: httpPort
+              port: http-port
             initialDelaySeconds: 0
             periodSeconds: 10
             failureThreshold: 3
