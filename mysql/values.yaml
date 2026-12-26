@@ -1,6 +1,6 @@
 namespace: roboshop
 project: roboshop
-container:
+containers:
   imageURL: vnreddy1234/mysql
   imageVersion: "1.0.0"
   port: 3306

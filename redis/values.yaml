@@ -1,6 +1,6 @@
 namespace: redis
 project: redis
-container:
+containers:
   imageURL: redis
   imageVersion: "7.4.12"
   port: 6379

@@ -21,7 +21,7 @@ spec:
     spec:
       containers:
       - name: {{ .Chart.Name }}
-        image: "{{ .Values.containers.imageURL }}:{{ .Values.container.imageVersion }}"
+        image: "{{ .Values.containers.imageURL }}:{{ .Values.containers.imageVersion }}"
         ports:
         - containerPort: {{ .Values.containers.port}}
         envFrom:

@@ -1,6 +1,6 @@
 namespace: roboshop
 project: roboshop
-container:
+containers:
   imageURL: rabbitmq
   imageVersion: "3.13"
   port: 5672
