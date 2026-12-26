@@ -24,10 +24,11 @@ spec:
         image: "{{ .Values.containers.imageURL }}:{{ .Values.containers.imageVersion }}"
         ports:
         - containerPort: {{ .Values.containers.port}}
+          name: "{{ .Chart.Name }}-port"
         envFrom:
             - secretRef:
                 name: {{ .Chart.Name }}
-          name: "{{ .Chart.Name }}-port"
+          
         volumeMounts:
         - name: "{{ .Chart.Name }}-data"
           mountPath: {{ .Values.volumeMounts.path }}
