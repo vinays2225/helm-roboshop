@@ -23,12 +23,12 @@ spec:
     spec:
       containers:
         - name: {{ .Chart.Name }}
-          images: "{{ .Values.containers.imageURL }}:{{ .Values.containers.imageVersion }}"
+          image: "{{ .Values.containers.imageURL }}:{{ .Values.containers.imageVersion }}"
           ports:  
             - containerPort: {{ .Values.containers.port}}
               name: httpPort
           envFrom:
-            - configMapref:
+            - configMapRef:
                 name: {{ .Chart.Name }}
           # 1. Runs FIRST. Gives slow apps up to 300s (30 * 10s) to boot.
           # Liveness and readiness probes are paused until this passes once.

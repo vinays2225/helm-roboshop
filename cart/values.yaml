@@ -16,7 +16,7 @@ service:
   targetPort: 8080
 autoscaling:
   minReplicas: 1
-  maxreplicas: 10  
+  maxReplicas: 10  
 metrics:
   resource:
       averageUtilization: 80 
